@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Login - CareerBot{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="auth-container">
+        <h2>Welcome Back!</h2>
+        <p class="text-center text-muted mb-4">Sign in to access your CareerBot dashboard and saved responses.</p>
+        
+        <form method="POST" action="{{ url_for('auth.login') }}" id="login-form">
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", placeholder="Enter your email") }}
+                {% if form.email.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.email.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group mb-3">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control", placeholder="Enter your password") }}
+                {% if form.password.errors %}
+                    <div class="invalid-feedback d-block">
+                        {% for error in form.password.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-check mb-4">
+                {{ form.remember_me(class="form-check-input") }}
+                {{ form.remember_me.label(class="form-check-label") }}
+            </div>
+            
+            <div class="d-grid gap-2">
+                {{ form.submit(class="btn btn-primary py-2") }}
+            </div>
+        </form>
+        
+        <div class="auth-links">
+            <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Sign up</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
